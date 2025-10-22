@@ -1,0 +1,65 @@
+--[[
+    MOREIRA METHOD V2 - Hacker Style
+    Criado por Six
+    Tela cheia, animação terminal, teleporte automático
+]]
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local TeleportService = game:GetService("TeleportService")
+local player = Players.LocalPlayer
+
+-- Criar tela cheia preta
+local screenGui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+screenGui.Name = "MoreiraHackerUI"
+screenGui.ResetOnSpawn = false
+
+local frame = Instance.new("Frame", screenGui)
+frame.Size = UDim2.new(1, 0, 1, 0)
+frame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+frame.BorderSizePixel = 0
+
+-- Texto estilo terminal
+local terminalText = Instance.new("TextLabel", frame)
+terminalText.Size = UDim2.new(1, -40, 1, -40)
+terminalText.Position = UDim2.new(0, 20, 0, 20)
+terminalText.BackgroundTransparency = 1
+terminalText.TextColor3 = Color3.fromRGB(0, 255, 0)
+terminalText.Font = Enum.Font.Code
+terminalText.TextSize = 20
+terminalText.TextXAlignment = Enum.TextXAlignment.Left
+terminalText.TextYAlignment = Enum.TextYAlignment.Top
+terminalText.Text = ""
+terminalText.RichText = true
+
+-- Linhas estilo terminal
+local lines = {
+    "[ACCESS GRANTED] Initializing Moreira Method...",
+    "Injecting stealth protocol...",
+    "Bypassing Roblox security layers...",
+    "Establishing encrypted tunnel...",
+    "Loading assets...",
+    "Finalizing payload...",
+    "[SUCCESS] Teleporting to target server..."
+}
+
+-- Função para simular digitação
+local function typeLines(index)
+    if index > #lines then
+        wait(1)
+        TeleportService:Teleport(15502339034, player) -- Teleporte direto para o jogo
+        return
+    end
+
+    local line = lines[index]
+    for i = 1, #line do
+        terminalText.Text = terminalText.Text .. string.sub(line, i, i)
+        wait(0.03)
+    end
+    terminalText.Text = terminalText.Text .. "\n"
+    wait(0.5)
+    typeLines(index + 1)
+end
+
+-- Iniciar animação
+typeLines(1)
